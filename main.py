@@ -23,12 +23,12 @@ print(r"""
 """)
 
 # หุ่นยบต์
-BOARD_SLEEP_TIME = 0.02
+BOARD_SLEEP_TIME = 0.04
             
 class Guzzchan:
     def __init__(self) -> None:
         self.wheel = Wheel()
-        self.conveyor = Conveyor()
+        self.conveyor = Conveyor(self)
         self.shooter = Shooter()
         self._prev_keys = {}
         self.current_mode = False
@@ -45,7 +45,7 @@ class Guzzchan:
         rx = gamepad.get_joystick("Rx")
 
         # Wheel controller
-        self.wheel.holomix(lx, ly, rx, deadzone=True)
+        self.wheel.holomix(lx, ly, rx, deadzone=True, Gyrolock=False)
 
         # N1 ใช้ได้ทั้งสองโหมด
         if self._pressed("N1"):
@@ -60,18 +60,15 @@ class Guzzchan:
         if self._pressed("≡"):
             self.conveyor.toggle_block_hand()
             
-        # ไม่ให้ Down ทำงานตอนกด Left/Right อยู่ (กันกดลูกศรเฉียง)
-        hand_pressed = gamepad.is_key_pressed("Left") or gamepad.is_key_pressed("Right")
-        if self._pressed("Down") and not hand_pressed:
-            self.conveyor.toggle_basket_block()
             
         if self._pressed("R_Thumb"):
             self.current_mode = not self.current_mode
             
         if self._pressed("N4") and not self.current_mode:
             self.conveyor.toggle_river_cone()
-        # (N4 ในโหมด R_Thumb ยังไม่ได้ใช้)
             
+        if self._pressed("L_Thumb"):
+            self.conveyor.toggle_river_feeder()
 
 
         if gamepad.is_key_pressed("L2") or gamepad.is_key_pressed("R2"):
@@ -123,7 +120,6 @@ class Guzzchan:
 robot = Guzzchan()
             
 while True:
-    print(robot.conveyor.lift_hand_servo.get_value("angle"))
     if power_manage_module.is_auto_mode():
         robot.auto()
         while power_manage_module.is_auto_mode():

@@ -2,29 +2,33 @@ import time
 from mbuild import power_expand_board
 
 def auto_mode(robot, side="L"):
+    con = robot.conveyor
+    wheel = robot.wheel
     if side == "R":
-        robot.conveyor.toggle_river_cone()
-        time.sleep(0.65)
-        robot.wheel.move_backward()
-        time.sleep(0.4)
-        robot.wheel.rotate_slow_right()
-        time.sleep(0.25)
-        robot.wheel.move_slow_forward()
-        time.sleep(5)
-        robot.conveyor.move_to(robot.conveyor.lift_hand_servo, 50)
-        robot.wheel.move_slow_backward()
-        time.sleep(0.15)
-        robot.conveyor.move_to(robot.conveyor.lift_hand_servo, -10)
-        robot.wheel.move_right()
-        time.sleep(0.55)
-        robot.wheel.move_slow_forward()
-        time.sleep(3)
-        # debug ชั่วคราว: ดูว่าเซอร์โวยกถึงไหม
-        robot.conveyor.move_to(robot.conveyor.lift_hand_servo, 50)
-        robot.wheel.move_slow_backward()
-        time.sleep(0.4)
-        robot.conveyor.move_to(robot.conveyor.lift_hand_servo, -10)
-        robot.conveyor.toggle_river_cone()
-        robot.wheel.stop()
+        con.lift_cone()
+        time.sleep(0.3)
+        con.stop_lift()  
+        con.move_to(con.lift_hand_servo, 0)
+        con.move_to(con.lower_hand_servo, 0)
+        
+        wheel.move_backward(duration=0.6, speed=30)
+        wheel.move_left(duration=1.25, speed=50)
+        wheel.move_right(duration=0.25, speed=50)
+        wheel.move_backward(duration=0.7, speed=35)
+        power_expand_board.set_power(con.sixseven, -80)
+        wheel.move_forward(duration=3, speed=40)
+        # Slow down to hit the wall
+        wheel.move_forward(duration=1, speed=20)
+        con.move_to(con.lift_hand_servo, 12)
+        wheel.move_backward(duration=1, speed=30)
+        con.move_to(con.lift_hand_servo, 0)
+        wheel.move_left(duration=0.7, speed=50)
+        wheel.move_forward(duration=2.3, speed=20)
+        con.move_to(con.lift_hand_servo, 12)
+        wheel.move_backward(duration=0.8, speed=20)
+        power_expand_board.set_power(con.sixseven, 0)
     else:
-        pass
+        con.move_to(con.lift_hand_servo, 0)
+        wheel.turn_right(duration=0.2, speed=30)
+        wheel.move_forward(duration=3, speed=20)
+        

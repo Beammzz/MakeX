@@ -9,7 +9,7 @@ class Shooter:
 
     def toggle_shooter(self):
         if not self.shooter_toggle:
-            power_expand_board.set_power(self.shooter, 100)
+            power_expand_board.set_power(self.shooter, 85)
             self.shooter_toggle = True
         else:
             power_expand_board.set_power(self.shooter, 0)
