@@ -9,6 +9,7 @@ from auto import auto_mode
 from wheel import Wheel
 from conveyor import Conveyor
 from shooter import Shooter
+from mbuild.smartservo import default_link
 
 print(r"""
                            .-') _    .-') _             ('-. .-.   ('-.         .-') _  
@@ -32,12 +33,21 @@ class Guzzchan:
         self.shooter = Shooter()
         self._prev_keys = {}
         self.current_mode = False
+        self.PORT_MAP = {"M1": 7, "M2": 8, "M3": 9, "M4": 10, "M5": 11, "M6": 12}
 
     def _pressed(self, key):
             now = gamepad.is_key_pressed(key)
             fired = now and not self._prev_keys.get(key, False)
             self._prev_keys[key] = now
             return fired
+    
+    def set_servo_rgb(self, port, index, r, g, b):
+        default_link.send(bytearray([
+            self.PORT_MAP[port], index, 0x60, 0x17,
+            r & 0x7F, (r >> 7) & 0x01,
+            g & 0x7F, (g >> 7) & 0x01,
+            b & 0x7F, (b >> 7) & 0x01,
+        ]))
     
     def control(self):
         lx = gamepad.get_joystick("Lx")
@@ -51,7 +61,7 @@ class Guzzchan:
         if self._pressed("N1"):
             self.conveyor.toggle_ball_conveyor()
             
-        if self._pressed("Up"):
+        if self._pressed("Up") and not self._pressed("Left") and not self._pressed("Right"):
             self.conveyor.sweep_ball()
 
         if self._pressed("+"):
@@ -63,6 +73,10 @@ class Guzzchan:
             
         if self._pressed("R_Thumb"):
             self.current_mode = not self.current_mode
+            if self.current_mode:
+                self.set_servo_rgb("M5", 2, 255, 255, 255)
+            else:
+                self.set_servo_rgb("M5", 2, 255, 0, 255)
             
         if self._pressed("N4") and not self.current_mode:
             self.conveyor.toggle_river_cone()
