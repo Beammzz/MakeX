@@ -74,9 +74,9 @@ class Guzzchan:
         if self._pressed("R_Thumb"):
             self.current_mode = not self.current_mode
             if self.current_mode:
-                self.set_servo_rgb("M5", 2, 255, 255, 255)
-            else:
                 self.set_servo_rgb("M5", 2, 255, 0, 255)
+            else:
+                self.set_servo_rgb("M5", 2, 255, 255, 255)
             
         if self._pressed("N4") and not self.current_mode:
             self.conveyor.toggle_river_cone()
