@@ -3,7 +3,7 @@ from mbuild.smartservo import smartservo_class
 import time
 
 SERVO = "M5"
-SERVO_SPEED = 30
+SERVO_SPEED = 50
 
 # Servo protection settings (tune these on the robot if needed)
 SERVO_MAX_CURRENT = 500      # Trigger protection above 500 (mA)
@@ -257,9 +257,6 @@ class Conveyor:
                 return
             if not self.move_to(self.lift_hand_servo, 425):
                 return
-            self.lift_cone()
-            time.sleep(0.66)
-            self.stop_lift()
             power_expand_board.set_power(self.sixseven, -80)
             power_expand_board.set_power(self.ball_conveyor, 100)
             power_expand_board.set_power(self.ball_feeder, 80)

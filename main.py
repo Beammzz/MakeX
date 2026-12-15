@@ -73,8 +73,8 @@ class Guzzchan:
             
         if self._pressed("R_Thumb"):
             self.current_mode = not self.current_mode
-            if self.current_mode:
-                self.set_servo_rgb("M5", 2, 255, 0, 255)
+            if not self.current_mode:
+                self.set_servo_rgb("M5", 2, 50, 255, 50)
             else:
                 self.set_servo_rgb("M5", 2, 255, 255, 255)
             
