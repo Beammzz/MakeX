@@ -190,7 +190,7 @@ class Conveyor:
 
     def shooter_convey_stop(self):
         power_expand_board.set_power(self.ball_shooter, 0)
-        power_expand_board.set_power(self.ball_conveyor, 0)
+        power_expand_board.set_power(self.ball_conveyor, 100 if self.toggle_updown else 0)
         power_expand_board.set_power(
             self.sixseven,
             -100 if self.toggle_updown or self.sweep_cone_toggle or self.sweep_block_toggle else 0,
@@ -261,7 +261,7 @@ class Conveyor:
             time.sleep(0.66)
             self.stop_lift()
             power_expand_board.set_power(self.sixseven, -80)
-            power_expand_board.set_power(self.ball_conveyor, 80)
+            power_expand_board.set_power(self.ball_conveyor, 100)
             power_expand_board.set_power(self.ball_feeder, 80)
         else:
             self.toggle_updown = False
