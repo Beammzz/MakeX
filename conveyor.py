@@ -6,7 +6,7 @@ SERVO = "M5"
 SERVO_SPEED = 50
 
 # Servo protection settings (tune these on the robot if needed)
-SERVO_MAX_CURRENT = 500      # Trigger protection above 500 (mA)
+SERVO_MAX_CURRENT = 1000      # Trigger protection above 500 (mA)
 SERVO_SAFE_CURRENT = 30      # Back off until current drops to <= 30 (20-30 range)
 SERVO_OVERCURRENT_MS = 100   # Must stay over limit for 100ms to ignore startup spikes
 SERVO_BACKOFF_STEP = 5       # Degrees to step back per check

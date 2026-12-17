@@ -24,7 +24,7 @@ print(r"""
 """)
 
 # หุ่นยบต์
-BOARD_SLEEP_TIME = 0.04
+BOARD_SLEEP_TIME = 0.01
             
 class Guzzchan:
     def __init__(self) -> None:
